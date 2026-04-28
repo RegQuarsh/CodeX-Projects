@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Standify • Liquid Standup Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+
+    <main class="app-shell">
+      <header class="glass card header-card">
+        <div>
+          <p class="eyebrow">Standify</p>
+          <h1>Daily Standups, Organized</h1>
+          <p class="subtitle">
+            Capture work updates, schedule reminders, and quickly review your
+            talking points before team standup.
+          </p>
+        </div>
+        <button id="viewTodayBtn" class="pill-btn">Show Today's Standup Notes</button>
+      </header>
+
+      <section class="grid-layout">
+        <article class="glass card">
+          <h2>Add Today’s Work</h2>
+          <form id="updateForm">
+            <label for="tasksDone">What did you complete today?</label>
+            <textarea
+              id="tasksDone"
+              rows="4"
+              placeholder="Finished API integration, fixed bug #453, reviewed design PR..."
+              required
+            ></textarea>
+
+            <label for="blockers">Any blockers or risks?</label>
+            <textarea
+              id="blockers"
+              rows="3"
+              placeholder="Waiting for QA signoff on deployment"
+            ></textarea>
+
+            <label for="nextSteps">What’s next?</label>
+            <textarea
+              id="nextSteps"
+              rows="3"
+              placeholder="Start dashboard perf optimizations and prep release notes"
+            ></textarea>
+
+            <button type="submit" class="pill-btn primary">Save Update</button>
+          </form>
+          <p id="saveStatus" class="status"></p>
+        </article>
+
+        <article class="glass card">
+          <h2>Scheduling</h2>
+          <p class="hint">
+            Set when Standify should request updates and when it should show your
+            standup summary.
+          </p>
+          <form id="scheduleForm" class="stack">
+            <label for="promptTime">Prompt me to log my work at:</label>
+            <input id="promptTime" type="time" required />
+
+            <label for="recapTime">Show my standup recap at:</label>
+            <input id="recapTime" type="time" required />
+
+            <button type="submit" class="pill-btn">Save Schedule</button>
+          </form>
+          <p id="scheduleStatus" class="status"></p>
+        </article>
+      </section>
+
+      <section class="grid-layout">
+        <article class="glass card">
+          <h2>Standup Recap</h2>
+          <p class="hint">
+            This section prepares your speaking notes from the latest saved data.
+          </p>
+          <div id="recapPanel" class="recap-panel empty">
+            No update loaded yet. Save one now or open today’s notes.
+          </div>
+        </article>
+
+        <article class="glass card history-card">
+          <div class="history-head">
+            <h2>History</h2>
+            <button id="clearHistoryBtn" class="ghost-btn">Clear All</button>
+          </div>
+          <p class="hint">Browse previous standup entries.</p>
+          <ul id="historyList" class="history-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="historyItemTemplate">
+      <li class="history-item">
+        <button class="history-trigger"></button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
